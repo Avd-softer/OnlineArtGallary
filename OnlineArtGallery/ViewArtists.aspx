@@ -2,7 +2,12 @@
 <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
     <div class="view-artists">
         <h2>Registered Artists</h2>
-        <asp:GridView ID="gvArtists" runat="server" AutoGenerateColumns="False" CssClass="artists-grid">
+        <asp:GridView ID="gvArtists" runat="server"
+    AutoGenerateColumns="False"
+    CssClass="artists-grid"
+    HeaderStyle-CssClass="grid-header"
+    RowStyle-CssClass="grid-row">
+
             <Columns>
                 <asp:BoundField DataField="Name" HeaderText="Name" />
                 <asp:BoundField DataField="Email" HeaderText="Email" />

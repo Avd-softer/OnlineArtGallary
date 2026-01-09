@@ -1,0 +1,11 @@
+﻿USE master;
+GO
+CREATE LOGIN [AVD11\Avadhut] FROM WINDOWS;
+GO
+
+USE ArtGalleryDB;
+GO
+CREATE USER [AVD11\Avadhut] FOR LOGIN [AVD11\Avadhut];
+GO
+ALTER ROLE db_owner ADD MEMBER [AVD11\Avadhut];
+GO

@@ -1,10 +1,7 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
-using System.Linq;
-using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
@@ -12,89 +9,94 @@ namespace OnlineArtGallery
 {
     public partial class Gallery : System.Web.UI.Page
     {
+        string cs = ConfigurationManager.ConnectionStrings["ArtGalleryDB"].ConnectionString;
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
-                BindArtworksData();
+                LoadArtworks();
             }
         }
 
-        protected void btnSearch_Click(object sender, EventArgs e)
+        // 🔹 Load all artists
+        private void LoadArtworks()
         {
-            string searchTerm = txtSearch.Text.Trim();
-            BindArtworksData(searchTerm);
+            using (SqlConnection con = new SqlConnection(cs))
+            {
+                using (SqlCommand cmd = new SqlCommand("sp_GetAllArtists", con))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+
+                    con.Open();
+                    SqlDataReader dr = cmd.ExecuteReader();
+
+                    rptArtworks.DataSource = dr;
+                    rptArtworks.DataBind();
+
+                    lblNoResults.Visible = !dr.HasRows;
+                }
+            }
         }
 
+        // 🔹 Search button
+        protected void btnSearch_Click(object sender, EventArgs e)
+        {
+            using (SqlConnection con = new SqlConnection(cs))
+            {
+                using (SqlCommand cmd = new SqlCommand("sp_SearchArtists", con))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@Search", txtSearch.Text.Trim());
+
+                    con.Open();
+                    SqlDataReader dr = cmd.ExecuteReader();
+
+                    rptArtworks.DataSource = dr;
+                    rptArtworks.DataBind();
+
+                    lblNoResults.Visible = !dr.HasRows;
+                }
+            }
+        }
+
+        // 🔹 Clear button
         protected void btnClear_Click(object sender, EventArgs e)
         {
             txtSearch.Text = "";
-            BindArtworksData();
+            lblNoResults.Visible = false;
+            LoadArtworks();
         }
-        private void BindArtworksData(string searchTerm = "")
-        {
-            string connectionString = ConfigurationManager.ConnectionStrings["ArtGalleryDB"].ConnectionString;
-            using (SqlConnection connection = new SqlConnection(connectionString))
-            {
-                using (SqlCommand command = new SqlCommand("sp_GetAllArtists", connection))
-                {
-                    command.CommandType = CommandType.StoredProcedure; // Specify that this is a stored procedure
 
-                    // Add the @SearchTerm parameter
-                    command.Parameters.AddWithValue("@SearchTerm", string.IsNullOrEmpty(searchTerm) ? (object)DBNull.Value : searchTerm);
-
-                    try
-                    {
-                        connection.Open();
-                        SqlDataAdapter adapter = new SqlDataAdapter(command);
-                        DataTable dt = new DataTable();
-                        adapter.Fill(dt);
-
-                        if (dt.Rows.Count > 0)
-                        {
-                            rptArtworks.DataSource = dt;
-                            rptArtworks.DataBind();
-                            lblNoResults.Visible = false;
-                        }
-                        else
-                        {
-                            lblNoResults.Visible = true;
-                        }
-                    }
-                    catch (Exception ex)
-                    {
-                        Response.Write("Error: " + ex.Message);
-                    }
-                }
-            }
-        }
+        // 🔹 Edit button
         protected void btnEdit_Click(object sender, EventArgs e)
         {
-            Button btnEdit = (Button)sender;
-            string artistID = btnEdit.CommandArgument;
+            Button btn = (Button)sender;
+            int artistId = Convert.ToInt32(btn.CommandArgument);
 
-            // Redirect to the Edit page with the ArtistID as a query parameter
-            Response.Redirect("EditArtist.aspx?ArtistID=" + artistID);
+            // Redirect to edit page
+            Response.Redirect("EditArtist.aspx?ArtistId=" + artistId);
         }
+
+        // 🔹 Delete button
         protected void btnDelete_Click(object sender, EventArgs e)
         {
-            Button btnDelete = (Button)sender;
-            string artistID = btnDelete.CommandArgument;
+            Button btn = (Button)sender;
+            int artistId = Convert.ToInt32(btn.CommandArgument);
 
-            string connectionString = ConfigurationManager.ConnectionStrings["ArtGalleryDB"].ConnectionString;
-            using (SqlConnection connection = new SqlConnection(connectionString))
+            using (SqlConnection con = new SqlConnection(cs))
             {
-                string query = "DELETE FROM Artists WHERE ArtistID = @ArtistID";
-                using (SqlCommand command = new SqlCommand(query, connection))
+                using (SqlCommand cmd = new SqlCommand("sp_DeleteArtist", con))
                 {
-                    command.Parameters.AddWithValue("@ArtistID", artistID);
-                    connection.Open();
-                    command.ExecuteNonQuery();
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@ArtistId", artistId);
+
+                    con.Open();
+                    cmd.ExecuteNonQuery();
                 }
             }
 
-            // Refresh the gallery page
-            BindArtworksData();
+            LoadArtworks(); // Refresh gallery
         }
     }
 }

@@ -1,0 +1,17 @@
+﻿USE ArtGalleryDB;
+GO
+
+IF OBJECT_ID('Artists', 'U') IS NOT NULL
+    DROP TABLE Artists;
+GO
+
+CREATE TABLE Artists
+(
+    ArtistId INT IDENTITY(1,1) PRIMARY KEY,
+    Name NVARCHAR(100) NOT NULL,
+    Email NVARCHAR(100) NOT NULL,
+    ArtCategory NVARCHAR(50) NOT NULL,
+    ArtworkFileName NVARCHAR(255) NOT NULL,
+    CreatedAt DATETIME DEFAULT GETDATE()
+);
+GO

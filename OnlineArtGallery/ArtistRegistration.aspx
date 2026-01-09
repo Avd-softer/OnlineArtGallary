@@ -6,13 +6,17 @@
         <div>
             <label for="txtName">Name:</label>
             <asp:TextBox ID="txtName" runat="server" CssClass="form-control"></asp:TextBox>
-            <asp:RequiredFieldValidator ID="rfvName" runat="server" ControlToValidate="txtName" ErrorMessage="Name is required." ForeColor="Red"></asp:RequiredFieldValidator>
+            <asp:RequiredFieldValidator ID="rfvName" runat="server" ControlToValidate="txtName" 
+                ErrorMessage="Name is required." ForeColor="Red" ValidationGroup="ArtistReg"></asp:RequiredFieldValidator>
         </div>
         <div>
             <label for="txtEmail">Email:</label>
             <asp:TextBox ID="txtEmail" runat="server" CssClass="form-control"></asp:TextBox>
-            <asp:RequiredFieldValidator ID="rfvEmail" runat="server" ControlToValidate="txtEmail" ErrorMessage="Email is required." ForeColor="Red"></asp:RequiredFieldValidator>
-            <asp:RegularExpressionValidator ID="revEmail" runat="server" ControlToValidate="txtEmail" ErrorMessage="Invalid email format." ValidationExpression="\w+([-+.']\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*" ForeColor="Red"></asp:RegularExpressionValidator>
+            <asp:RequiredFieldValidator ID="rfvEmail" runat="server" ControlToValidate="txtEmail" 
+                ErrorMessage="Email is required." ForeColor="Red" ValidationGroup="ArtistReg"></asp:RequiredFieldValidator>
+            <asp:RegularExpressionValidator ID="revEmail" runat="server" ControlToValidate="txtEmail" 
+                ErrorMessage="Invalid email format." ValidationExpression="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" 
+                ForeColor="Red" ValidationGroup="ArtistReg"></asp:RegularExpressionValidator>
         </div>
         <div>
             <label for="ddlArtCategory">Art Category:</label>
@@ -23,16 +27,19 @@
                 <asp:ListItem Text="Digital Art" Value="Digital Art"></asp:ListItem>
                 <asp:ListItem Text="Photography" Value="Photography"></asp:ListItem>
             </asp:DropDownList>
-            <asp:RequiredFieldValidator ID="rfvArtCategory" runat="server" ControlToValidate="ddlArtCategory" ErrorMessage="Art category is required." ForeColor="Red"></asp:RequiredFieldValidator>
+            <asp:RequiredFieldValidator ID="rfvArtCategory" runat="server" ControlToValidate="ddlArtCategory" 
+                ErrorMessage="Art category is required." InitialValue="" ForeColor="Red" ValidationGroup="ArtistReg"></asp:RequiredFieldValidator>
         </div>
         <div>
             <label for="fileArtwork">Upload Artwork:</label>
             <asp:FileUpload ID="fileArtwork" runat="server" CssClass="form-control" />
-            <asp:RequiredFieldValidator ID="rfvArtwork" runat="server" ControlToValidate="fileArtwork" ErrorMessage="Artwork is required." ForeColor="Red"></asp:RequiredFieldValidator>
+            <asp:RequiredFieldValidator ID="rfvArtwork" runat="server" ControlToValidate="fileArtwork" 
+                ErrorMessage="Artwork is required." ForeColor="Red" ValidationGroup="ArtistReg"></asp:RequiredFieldValidator>
         </div>
         <asp:Label ID="lblMessage" runat="server" Text="" CssClass="message"></asp:Label>
         <div>
-            <asp:Button ID="btnRegister" runat="server" Text="Register" CssClass="btn" OnClick="btnRegister_Click" />
+            <asp:Button ID="btnRegister" runat="server" Text="Register" CssClass="btn" 
+                OnClick="btnRegister_Click" ValidationGroup="ArtistReg" />
         </div>
     </div>
 </asp:Content>

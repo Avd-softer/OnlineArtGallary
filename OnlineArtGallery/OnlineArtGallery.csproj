@@ -73,7 +73,9 @@
     <Content Include="EditArtist.aspx" />
     <Content Include="Gallery.aspx" />
     <Content Include="Home.aspx" />
-    <Content Include="styles.css" />
+    <Content Include="styles.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="ViewArtists.aspx" />
     <Content Include="Web.config" />
   </ItemGroup>

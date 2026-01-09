@@ -1,21 +1,32 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Home.aspx.cs" Inherits="OnlineArtGallery.Home" %>
-<asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
-    <div class="home-content">
+﻿<%@ Page Title="Home" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Home.aspx.cs" Inherits="OnlineArtGallery.Home" %>
+<asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
+</asp:Content>
+<asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
+    <div class="home-content fade-in">
         <h2>Welcome to the Online Art Gallery</h2>
-        <p>
-            Explore a world of creativity and inspiration. Our gallery features stunning artworks from talented artists around the globe.
-            Whether you're an art enthusiast or an artist yourself, you'll find something to love here.
+        <p class="intro-text">
+            Discover a vibrant collection of creative artworks created by talented artists.
+            Our platform connects art lovers with original and inspiring creations.
         </p>
-        <p>
-            <strong>Featured Artists:</strong>
-            <ul>
-                <li>John Doe - Abstract Paintings</li>
-                <li>Jane Smith - Digital Art</li>
-                <li>Alex Johnson - Sculptures</li>
-            </ul>
-        </p>
-        <p>
-            <a href="Gallery.aspx" class="btn">Visit the Gallery</a>
-        </p>
+
+        <div class="vision-mission">
+            <div class="card">
+                <h3>🎨 Our Vision</h3>
+                <p>
+                    To become a global digital platform that empowers artists
+                    and promotes creativity through technology.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>🎭 Our Mission</h3>
+                <p>
+                    To provide artists with an easy and secure way to showcase their artwork
+                    and connect with art enthusiasts worldwide.
+                </p>
+            </div>
+        </div>
+
+        <a href="Gallery.aspx" class="btn-primary">Explore Gallery</a>
     </div>
 </asp:Content>
